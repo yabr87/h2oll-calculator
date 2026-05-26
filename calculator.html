@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>H2OLL Calculator</title>
+    <link
+      href="https://cdn.prod.website-files.com/68cd15e42cb9b083ca0727a0/css/dev-h2oll.webflow.shared.4d3714b7c.min.css"
+      rel="stylesheet"
+      type="text/css"
+      integrity="sha384-TTcUt8MQlmLW6at0soB1VTKlPeGfm0ER+jICXN5k56r6QZVR0I/Whe99fg38cz/0"
+      crossorigin="anonymous"
+    />
+  </head>
+  <body>
+    <div class="ppc-content-wrap">
+      <div
+        data-w-id="c32d0a01-7949-6c84-7d20-09b63a167e35"
+        style="opacity: 1"
+        class="ppc-calculator-card"
+      >
+        <div class="calc-form">
+          <div class="ppc-calc-badge-wrap">
+            <div class="ppc-calc-badge-icon w-embed">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+              >
+                <circle
+                  cx="10"
+                  cy="10"
+                  r="8.05556"
+                  fill="white"
+                  stroke="url(#paint0_radial_2252_7221)"
+                  stroke-width="3.88889"
+                ></circle>
+                <defs>
+                  <radialGradient
+                    id="paint0_radial_2252_7221"
+                    cx="0"
+                    cy="0"
+                    r="1"
+                    gradientUnits="userSpaceOnUse"
+                    gradientTransform="translate(10 10) rotate(90) scale(10)"
+                  >
+                    <stop offset="0.40651" stop-color="#517CED"></stop>
+                    <stop offset="1" stop-color="#C0D1FE"></stop>
+                  </radialGradient>
+                </defs>
+              </svg>
+            </div>
+            <div class="ppc-calc-badge-text">Inputs</div>
+          </div>
+          <h3 class="ppc-calculator-title">Your Operation</h3>
+          <div class="ppc-radio-wrap">
+            <label class="radio-button-field">
+              <input
+                type="radio"
+                name="unit"
+                class="radio-button"
+                checked
+                value="liter"
+              />
+              <div class="calc-label">Liter</div>
+            </label>
+            <label class="radio-button-field">
+              <input
+                type="radio"
+                name="unit"
+                class="radio-button"
+                value="gallon"
+              />
+              <div class="calc-label">Gallon</div>
+            </label>
+          </div>
+          <div class="ppc-range-input-wrap">
+            <div class="calc-label">Daily water need</div>
+            <div class="calc-form-input-cost-wrap">
+              <div id="water-need-value" class="ppc-calc-output-value">
+                1,000
+              </div>
+              <div
+                data-unit-gallon="Gallon/day"
+                data-unit-liter="Liter/day"
+                class="ppc-calc-output-unit"
+              >
+                Liter/day
+              </div>
+            </div>
+            <input
+              id="water-need"
+              type="range"
+              min="1000"
+              max="10000"
+              step="1000"
+              class="input-range"
+              value="1000"
+              style="
+                background: linear-gradient(
+                  to right,
+                  rgb(44, 72, 207) 0%,
+                  rgb(223, 230, 249) 0%
+                );
+              "
+            />
+          </div>
+          <div class="ppc-range-input-wrap">
+            <div class="calc-label">Bottled water cost</div>
+            <div class="calc-form-input-cost-wrap">
+              <div id="water-cost-value" class="ppc-calc-output-value">
+                0.15
+              </div>
+              <div
+                data-unit-gallon="$/Gallon"
+                data-unit-liter="$/Liter"
+                class="ppc-calc-output-unit"
+              >
+                $/Liter
+              </div>
+            </div>
+            <input
+              type="range"
+              min="0.05"
+              max="2"
+              step="0.05"
+              id="water-cost"
+              class="input-range"
+              value="0.15"
+              style="
+                background: linear-gradient(
+                  to right,
+                  rgb(44, 72, 207) 5.13%,
+                  rgb(223, 230, 249) 5.13%
+                );
+              "
+            />
+          </div>
+          <div class="ppc-range-input-wrap">
+            <div class="calc-label">Local electricity cost</div>
+            <div class="calc-form-input-cost-wrap">
+              <div id="electricity-cost-value" class="ppc-calc-output-value">
+                0.10
+              </div>
+              <div class="ppc-calc-output-unit">$/kWh</div>
+            </div>
+            <input
+              type="range"
+              min="0"
+              max="2"
+              step="0.01"
+              id="electricity-cost"
+              class="input-range"
+              value="0.10"
+              style="
+                background: linear-gradient(
+                  to right,
+                  rgb(44, 72, 207) 5%,
+                  rgb(223, 230, 249) 5%
+                );
+              "
+            />
+          </div>
+          <div class="ppc-range-input-wrap">
+            <div class="calc-label">CAPEX for 1,000 L/day</div>
+            <div class="calc-form-input-cost-wrap">
+              <div
+                id="capex-1000-liter-day-value"
+                class="ppc-calc-output-value"
+              >
+                100,000
+              </div>
+              <div class="ppc-calc-output-unit">USD</div>
+            </div>
+            <input
+              type="range"
+              min="50000"
+              max="200000"
+              step="1000"
+              id="capex-1000-liter-day"
+              class="input-range"
+              value="100000"
+              style="
+                background: linear-gradient(
+                  to right,
+                  rgb(44, 72, 207) 33.3333%,
+                  rgb(223, 230, 249) 33.3333%
+                );
+              "
+            />
+          </div>
+          <div class="calc-form-cards">
+            <div class="calc-form-card">
+              <h4 class="calc-form-card-title">
+                Your current annual drinking water cost
+              </h4>
+              <div class="calc-form-card-cost-wrap">
+                <div
+                  id="current-annual-water-cost"
+                  class="ppc-calc-output-cost-value"
+                >
+                  $73,000
+                </div>
+                <div class="ppc-calc-output-unit">$/year</div>
+              </div>
+            </div>
+            <div class="calc-form-card">
+              <h4 class="calc-form-card-title">
+                Annual water-from-air costs with H2OLL
+              </h4>
+              <div class="calc-form-card-cost-wrap">
+                <div
+                  id="h2oll-annual-water-cost"
+                  class="ppc-calc-output-cost-value cocv--green"
+                >
+                  $42,000
+                </div>
+                <div class="ppc-calc-output-unit">$/year</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        data-w-id="91a094b0-dc9f-1035-d56a-b2b3e7a44796"
+        style="opacity: 1"
+        class="ppc-calculator-card ppcc--blue"
+      >
+        <div class="ppc-calc-badge-wrap">
+          <div class="ppc-calc-badge-icon w-embed">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 20 20"
+              fill="none"
+            >
+              <circle
+                cx="10"
+                cy="10"
+                r="8.05556"
+                fill="white"
+                stroke="url(#paint0_radial_2252_7221)"
+                stroke-width="3.88889"
+              ></circle>
+              <defs>
+                <radialGradient
+                  id="paint0_radial_2252_7221"
+                  cx="0"
+                  cy="0"
+                  r="1"
+                  gradientUnits="userSpaceOnUse"
+                  gradientTransform="translate(10 10) rotate(90) scale(10)"
+                >
+                  <stop offset="0.40651" stop-color="#517CED"></stop>
+                  <stop offset="1" stop-color="#C0D1FE"></stop>
+                </radialGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="ppc-calc-badge-text cbt--white">Outputs</div>
+        </div>
+        <h3 class="ppc-calculator-title ppcct--white">Your Operation</h3>
+        <div class="ppc-returns-cards">
+          <div class="ppc-return-card">
+            <h4
+              class="ppc-return-card-title"
+              data-unit-liter="H2OLL Cost Per Liter"
+              data-unit-gallon="H2OLL Cost Per Gallon"
+            >
+              H2OLL Cost Per Liter
+            </h4>
+            <div class="ppc-return-card-value-wrap">
+              <div id="h2oll-cost-per-liter" class="ppc-return-card-value">
+                $0.09
+              </div>
+              <div
+                data-unit-gallon="$/Gallon"
+                data-unit-liter="$/Liter"
+                class="ppc-calc-output-unit"
+              >
+                $/Liter
+              </div>
+            </div>
+          </div>
+          <div class="ppc-return-card rc--gradient">
+            <h4 class="ppc-return-card-title">Payback Period</h4>
+            <div class="ppc-return-card-value-wrap">
+              <div id="payback-period" class="ppc-return-card-value">
+                3.9 years
+              </div>
+            </div>
+            <p id="irr-equity" class="text">IRR Equity: 23%</p>
+          </div>
+          <div
+            id="w-node-_21f43cbb-ca21-2eed-837a-7fef55a80d7a-86ecae85"
+            class="ppc-return-card"
+          >
+            <h4 class="ppc-return-card-title">Net Cashflow Per Year</h4>
+            <div class="ppc-return-card-value-wrap">
+              <div id="net-cashflow" class="ppc-return-card-value">$73,000</div>
+              <div class="ppc-calc-output-unit">$/year</div>
+            </div>
+            <p class="text">
+              Value of the water generated minus the costs of production
+            </p>
+          </div>
+          <div
+            id="w-node-_35ab3118-d6e1-a86d-e8ce-0423127a3d94-86ecae85"
+            class="ppc-return-card"
+          >
+            <h4 class="ppc-return-card-title">Annual Production:</h4>
+            <div class="ppc-return-card-value-wrap">
+              <div id="annual-production" class="ppc-return-card-value">
+                365,000
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="calc-card-info-text">
+          *Estimate only for demonstration purposes
+        </p>
+        <img
+          loading="lazy"
+          src="https://cdn.prod.website-files.com/68cd15e42cb9b083ca0727a0/68da5841cf005d4f0099c4af_bubble3.avif"
+          alt=""
+          class="pp-calc-bubble"
+          style="
+            translate: none;
+            rotate: none;
+            scale: none;
+            transform: translate3d(1.9807px, -27.7301px, 0px) rotate(45deg);
+          "
+        />
+        <img
+          loading="lazy"
+          src="https://cdn.prod.website-files.com/68d3b1e1cd41ad8617ea6e81/68d3e152ad9f7327ab621d32_bubble4.avif"
+          alt=""
+          class="pp-calc-bubble-2"
+          style="
+            translate: none;
+            rotate: none;
+            scale: none;
+            transform: translate3d(11.8844px, -27.7301px, 0px)
+              rotate(35.0002deg);
+          "
+        />
+      </div>
+    </div>
+
+    <!-- Unit switching, range fill and value display -->
+    <script>
+      // ── DOM references ───────────────────────────────────────────────────────
+      var unitRadios = document.querySelectorAll('input[name="unit"]');
+      var allRangeInputs = document.querySelectorAll('input[type="range"]');
+      var unitLabels = document.querySelectorAll('[data-unit-liter]');
+      var waterNeedInput = document.getElementById('water-need');
+      var waterCostInput = document.getElementById('water-cost');
+
+      // ── Updates unit labels on all elements with data-unit-* attributes ──────
+      function updateUnits(unit) {
+        unitLabels.forEach(function (el) {
+          el.textContent =
+            unit === 'gallon' ? el.dataset.unitGallon : el.dataset.unitLiter;
+        });
+      }
+
+      // ── Updates the colored fill track on a range slider ─────────────────────
+      function updateRangeFill(input) {
+        var pct = ((input.value - input.min) / (input.max - input.min)) * 100;
+        input.style.background =
+          'linear-gradient(to right, #2c48cf ' +
+          pct +
+          '%, #dfe6f9 ' +
+          pct +
+          '%)';
+      }
+
+      // ── Updates the numeric display next to a range slider ───────────────────
+      function updateRangeValue(input) {
+        var output = document.getElementById(input.id + '-value');
+        if (!output) return;
+        var value = Number(input.value);
+        output.textContent = String(input.step).includes('.')
+          ? value.toFixed(2)
+          : value.toLocaleString('en-US');
+      }
+
+      // ── Resets water-need and water-cost ranges when unit switches ────────────
+      function applyUnitDefaults(unit) {
+        if (unit === 'gallon') {
+          waterNeedInput.min = 250;
+          waterNeedInput.max = 2500;
+          waterNeedInput.step = 250;
+          waterNeedInput.value = 250;
+          waterCostInput.min = 0.25;
+          waterCostInput.max = 10;
+          waterCostInput.step = 0.05;
+          waterCostInput.value = 0.6;
+        } else {
+          waterNeedInput.min = 1000;
+          waterNeedInput.max = 10000;
+          waterNeedInput.step = 1000;
+          waterNeedInput.value = 1000;
+          waterCostInput.min = 0.05;
+          waterCostInput.max = 2;
+          waterCostInput.step = 0.05;
+          waterCostInput.value = 0.15;
+        }
+        updateRangeFill(waterNeedInput);
+        updateRangeValue(waterNeedInput);
+        updateRangeFill(waterCostInput);
+        updateRangeValue(waterCostInput);
+      }
+
+      // ── Initialize all sliders and attach drag listeners ─────────────────────
+      allRangeInputs.forEach(function (input) {
+        updateRangeFill(input);
+        updateRangeValue(input);
+        input.addEventListener('input', function () {
+          updateRangeFill(input);
+          updateRangeValue(input);
+        });
+      });
+
+      // ── Unit switch listeners ─────────────────────────────────────────────────
+      unitRadios.forEach(function (radio) {
+        radio.addEventListener('change', function () {
+          updateUnits(radio.value);
+          applyUnitDefaults(radio.value);
+        });
+      });
+
+      // ── Initialize on page load ───────────────────────────────────────────────
+      var currentUnit = document.querySelector(
+        'input[name="unit"]:checked',
+      ).value;
+      updateUnits(currentUnit);
+      applyUnitDefaults(currentUnit);
+    </script>
+
+    <!-- Calculator logic — reproduces Excel ROI Cal. formulas exactly -->
+    <script>
+      // ── Constants (from Excel workbook) ──────────────────────────────────────
+      var SYSTEM_LIFESPAN_YEARS = 10; // J10
+      var ANNUAL_OM_COST_USD = 5000; // J13: $/year
+      var ENERGY_CONSUMPTION_KWH_PER_LITER = 0.4; // J14: kWh/liter
+      var GALLON_TO_LITER = 3.78541; // unit conversion
+
+      // ── Input elements ────────────────────────────────────────────────────────
+      var inputWaterNeed = document.getElementById('water-need');
+      var inputWaterCost = document.getElementById('water-cost');
+      var inputElectricity = document.getElementById('electricity-cost');
+      var inputCapex = document.getElementById('capex-1000-liter-day');
+
+      // ── Output elements ───────────────────────────────────────────────────────
+      var outputH2ollCostPerUnit = document.getElementById(
+        'h2oll-cost-per-liter',
+      );
+      var outputPaybackPeriod = document.getElementById('payback-period');
+      var outputIrrEquity = document.getElementById('irr-equity');
+      var outputNetCashflow = document.getElementById('net-cashflow');
+      var outputAnnualProduction = document.getElementById('annual-production');
+      var outputCurrentAnnualCost = document.getElementById(
+        'current-annual-water-cost',
+      );
+      var outputH2ollAnnualCost = document.getElementById(
+        'h2oll-annual-water-cost',
+      );
+
+      // ── IRR via bisection (stable for negative IRR cases) ───────────────────
+      function calculateIRR(cashflows) {
+        function npvAtRate(r) {
+          var total = 0;
+          for (var t = 0; t < cashflows.length; t++) {
+            total += cashflows[t] / Math.pow(1 + r, t);
+          }
+          return total;
+        }
+
+        var lowerBound = -0.9999,
+          upperBound = 2.0;
+        var npvAtLower = npvAtRate(lowerBound);
+        var npvAtUpper = npvAtRate(upperBound);
+
+        // No sign change means no real IRR in the range -99.99% to +200%
+        if (npvAtLower * npvAtUpper > 0) return NaN;
+
+        for (var i = 0; i < 200; i++) {
+          var midpoint = (lowerBound + upperBound) / 2;
+          var npvAtMidpoint = npvAtRate(midpoint);
+          if (npvAtLower * npvAtMidpoint < 0) {
+            upperBound = midpoint;
+            npvAtUpper = npvAtMidpoint;
+          } else {
+            lowerBound = midpoint;
+            npvAtLower = npvAtMidpoint;
+          }
+          if (upperBound - lowerBound < 1e-7) break;
+        }
+        return (lowerBound + upperBound) / 2;
+      }
+
+      // ── Main calculation (reproduces Excel ROI Cal. formulas) ────────────────
+      function calculate() {
+        var selectedUnit = document.querySelector(
+          'input[name="unit"]:checked',
+        ).value;
+
+        // Read raw input values
+        var dailyNeedInUnit = Number(inputWaterNeed.value);
+        var waterCostInUnit = Number(inputWaterCost.value);
+        var electricityCostPerKwh = Number(inputElectricity.value);
+        var capexPer1000LitersPerDay = Number(inputCapex.value);
+
+        // Normalize to liters (Excel J8, J9)
+        var dailyNeedLiters =
+          selectedUnit === 'gallon'
+            ? dailyNeedInUnit * GALLON_TO_LITER
+            : dailyNeedInUnit;
+        var waterCostPerLiter =
+          selectedUnit === 'gallon'
+            ? waterCostInUnit / GALLON_TO_LITER
+            : waterCostInUnit;
+
+        var scaleFactorThousandLiters = dailyNeedLiters / 1000;
+        var annualProductionLiters = dailyNeedLiters * 365; // F25
+        var totalCapexUSD =
+          capexPer1000LitersPerDay * scaleFactorThousandLiters; // I19 (positive)
+        var investmentCostPerLiter =
+          totalCapexUSD / (annualProductionLiters * SYSTEM_LIFESPAN_YEARS); // J15
+        var energyCostPerLiter =
+          electricityCostPerKwh * ENERGY_CONSUMPTION_KWH_PER_LITER; // J16
+        var omCostPerLiter = ANNUAL_OM_COST_USD / annualProductionLiters; // J17
+        var h2ollTotalCostPerLiter =
+          investmentCostPerLiter + energyCostPerLiter + omCostPerLiter; // D22
+        var currentAnnualWaterCostUSD =
+          annualProductionLiters * waterCostPerLiter; // B22
+        var h2ollAnnualCostUSD =
+          annualProductionLiters * h2ollTotalCostPerLiter; // C22
+        // J15 added back because CAPEX is already in year-0 outflow
+        var netCashflowPerYearUSD =
+          (waterCostPerLiter -
+            h2ollTotalCostPerLiter +
+            investmentCostPerLiter) *
+          annualProductionLiters; // E25
+        var paybackPeriodYears =
+          netCashflowPerYearUSD > 0
+            ? totalCapexUSD / netCashflowPerYearUSD
+            : null; // E22
+
+        // F22: IRR over system lifespan
+        var irrCashflows = [-totalCapexUSD];
+        for (var y = 0; y < SYSTEM_LIFESPAN_YEARS; y++)
+          irrCashflows.push(netCashflowPerYearUSD);
+        var irrEquityFraction = calculateIRR(irrCashflows);
+
+        // Convert H2OLL cost to user's unit for display
+        var h2ollCostInUserUnit =
+          selectedUnit === 'gallon'
+            ? h2ollTotalCostPerLiter * GALLON_TO_LITER
+            : h2ollTotalCostPerLiter;
+
+        // ── Write to DOM ──────────────────────────────────────────────────────
+        outputH2ollCostPerUnit.textContent =
+          '$' + h2ollCostInUserUnit.toFixed(2);
+        outputPaybackPeriod.textContent =
+          paybackPeriodYears !== null
+            ? paybackPeriodYears.toFixed(1) + ' years'
+            : 'N/A';
+        outputIrrEquity.textContent = !isNaN(irrEquityFraction)
+          ? 'IRR Equity: ' + Math.round(irrEquityFraction * 100) + '%'
+          : 'IRR Equity: N/A';
+        outputNetCashflow.textContent =
+          '$' + Math.round(netCashflowPerYearUSD).toLocaleString('en-US');
+        outputAnnualProduction.textContent = Math.round(
+          annualProductionLiters,
+        ).toLocaleString('en-US');
+        outputCurrentAnnualCost.textContent =
+          '$' + Math.round(currentAnnualWaterCostUSD).toLocaleString('en-US');
+        outputH2ollAnnualCost.textContent =
+          '$' + Math.round(h2ollAnnualCostUSD).toLocaleString('en-US');
+      }
+
+      // ── Event listeners ───────────────────────────────────────────────────────
+      allRangeInputs.forEach(function (input) {
+        input.addEventListener('input', calculate);
+      });
+      unitRadios.forEach(function (radio) {
+        radio.addEventListener('change', calculate);
+      });
+
+      // ── Initial calculation on page load ──────────────────────────────────────
+      calculate();
+    </script>
+  </body>
+</html>
