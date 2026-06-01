@@ -206,6 +206,8 @@
             <h4 class="ppc-return-card-title">Annual Production:</h4>
             <div class="ppc-return-card-value-wrap">
               <div id="annual-production" class="ppc-return-card-value">365,000</div>
+              <div data-unit-gallon="Gallons" data-unit-liter="Liters" class="ppc-calc-output-unit">Liters</div>
+              </div>
             </div>
           </div>
         </div>
@@ -404,7 +406,9 @@
           ? 'IRR Equity: ' + Math.round(irrEquityFraction * 100) + '%'
           : 'IRR Equity: N/A';
         outputNetCashflow.textContent = '$' + Math.round(netCashflowPerYearUSD).toLocaleString('en-US');
-        outputAnnualProduction.textContent = Math.round(annualProductionLiters).toLocaleString('en-US');
+        var annualProductionInUserUnit =
+          selectedUnit === 'gallon' ? annualProductionLiters / GALLON_TO_LITER : annualProductionLiters;
+        outputAnnualProduction.textContent = Math.round(annualProductionInUserUnit).toLocaleString('en-US');
         outputCurrentAnnualCost.textContent = '$' + Math.round(currentAnnualWaterCostUSD).toLocaleString('en-US');
         outputH2ollAnnualCost.textContent = '$' + Math.round(h2ollAnnualCostUSD).toLocaleString('en-US');
       }
